@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>圈圈叉叉</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>圈圈叉叉</h1>
+
+    <div class="controls">
+      <label class="field">
+        <span>模式</span>
+        <select id="mode">
+          <option value="pvp" selected>本機雙人</option>
+          <option value="cpu">對電腦</option>
+        </select>
+      </label>
+      <label class="field" id="difficulty-field" hidden>
+        <span>難度</span>
+        <select id="difficulty">
+          <option value="easy" selected>簡單</option>
+          <option value="hard">困難</option>
+        </select>
+      </label>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite">輪到 X</p>
+
+    <div id="board" class="board" role="group" aria-label="棋盤">
+      <button type="button" class="cell" data-index="0" aria-label="第 1 格"></button>
+      <button type="button" class="cell" data-index="1" aria-label="第 2 格"></button>
+      <button type="button" class="cell" data-index="2" aria-label="第 3 格"></button>
+      <button type="button" class="cell" data-index="3" aria-label="第 4 格"></button>
+      <button type="button" class="cell" data-index="4" aria-label="第 5 格"></button>
+      <button type="button" class="cell" data-index="5" aria-label="第 6 格"></button>
+      <button type="button" class="cell" data-index="6" aria-label="第 7 格"></button>
+      <button type="button" class="cell" data-index="7" aria-label="第 8 格"></button>
+      <button type="button" class="cell" data-index="8" aria-label="第 9 格"></button>
+    </div>
+
+    <div class="scoreboard" aria-label="計分板">
+      <div class="score"><span id="label-x">X 勝</span><strong id="score-x">0</strong></div>
+      <div class="score"><span id="label-o">O 勝</span><strong id="score-o">0</strong></div>
+      <div class="score"><span id="label-draw">和局</span><strong id="score-draw">0</strong></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="restart">再來一局</button>
+      <button type="button" id="reset-scores">分數歸零</button>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
