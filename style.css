@@ -1,0 +1,147 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f4f6fb;
+  --fg: #1f2937;
+  --line: #9ca3af;
+  --cell-bg: #ffffff;
+  --x-color: #2563eb;
+  --o-color: #dc2626;
+  --win-bg: #fde68a;
+  --win-border: #d97706;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+
+.app {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.75rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* 作者樣式的 display 會蓋過 hidden 屬性，所以要明確補上 */
+.field[hidden] {
+  display: none;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+select,
+.actions button {
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+}
+
+.actions button {
+  flex: 1;
+  cursor: pointer;
+}
+
+.status {
+  margin: 0;
+  min-height: 1.5em;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 6px;
+  background: var(--line);
+  border-radius: 12px;
+}
+
+.cell {
+  aspect-ratio: 1;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--cell-bg);
+  font: inherit;
+  font-size: clamp(2rem, 14vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell[data-mark="X"] {
+  color: var(--x-color);
+}
+
+.cell[data-mark="O"] {
+  color: var(--o-color);
+}
+
+.cell.win {
+  background: var(--win-bg);
+  box-shadow: inset 0 0 0 3px var(--win-border);
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  background: #fff;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.score strong {
+  font-size: 1.5rem;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
